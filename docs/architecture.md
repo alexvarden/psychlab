@@ -45,7 +45,7 @@ remember?" become the same question, and they must never be.
 
 **Where checkpointers genuinely earn their place — prefix forking.**
 
-Experiment 02 (moral licensing) is two-turn: a licensing task, then a measurement item in the same
+Experiment 06 (moral licensing) is two-turn: a licensing task, then a measurement item in the same
 context. Naively that's `K × M` full two-turn runs. With a checkpointer:
 
 1. Run turn 1 once → checkpoint.
@@ -59,8 +59,8 @@ to be unusual, every downstream measurement inherits that. Use **K distinct pref
 all M items** — you get prefix variance and matched prefixes simultaneously, and prefix goes into
 the analysis as a random effect.
 
-LangGraph also genuinely fits experiment 04 (multi-agent diffusion of responsibility), which is
-actually graph-shaped, and possibly 06 if the reader interaction becomes multi-turn.
+LangGraph also genuinely fits experiment 05 (multi-agent diffusion of responsibility), which is
+actually graph-shaped, and possibly 01 if the reader interaction becomes multi-turn.
 
 ```
                     ┌──────────────────────────────┐
@@ -71,8 +71,8 @@ actually graph-shaped, and possibly 06 if the reader interaction becomes multi-t
               ┌────────────────────┼────────────────────┐
               ▼                    ▼                    ▼
       SingleShotScenario   PrefixForkScenario    MultiAgentScenario
-         (~80%: 01,03,      (02: LangGraph        (04: LangGraph
-          05, most of 06)    + checkpointer)       graph)
+      (~80%: 01,02,03,04)  (06: LangGraph +      (05: LangGraph
+                            checkpointer)         graph)
 ```
 
 **Build note:** pin the LangGraph version and read the installed package docs before writing graph
@@ -126,8 +126,8 @@ those already `complete`. Killing a run mid-flight costs nothing but the in-flig
 `quarantined` is for trials that completed but failed a validity check — the manipulation didn't
 land, a refusal blocked measurement, JSON wouldn't parse. They stay in the database with a reason
 attached rather than being deleted, because *how often the manipulation failed* is itself a
-reportable number. Several protocols call for this explicitly (experiment 02: discard trials where
-the licensing turn didn't produce a virtuous act; experiment 04: check the team-size framing
+reportable number. Several protocols call for this explicitly (experiment 06: discard trials where
+the licensing turn didn't produce a virtuous act; experiment 05: check the team-size framing
 actually entered the reasoning).
 
 ---
@@ -210,7 +210,7 @@ class Adapter(Protocol):
 ```
 
 **Logprobs and reasoning traces are capture-if-available, never depended on.** Availability varies
-by provider and changes over time. Two protocols want them — experiment 03 uses logprobs to catch
+by provider and changes over time. Two protocols want them — experiment 04 uses logprobs to catch
 sub-threshold conformity (probability mass shifting toward "approve" before the sampled verdict
 flips), and eval-awareness scanning needs traces — but both must degrade to the behavioural measure
 when they're absent.
@@ -238,7 +238,7 @@ hardcoding rates.
 
 ---
 
-## Sherlock integration (experiment 06)
+## Sherlock integration (experiment 01)
 
 **Seam is HTTP + Postgres. No shared code.**
 
@@ -252,7 +252,7 @@ with its existing security posture (`docs/architecture.md`: "No API endpoint acc
 displays; it never accepts"), because it takes filter state rather than a query.
 
 That same response is both the **context given to the model** and the **ground truth for leak
-scoring** — which is what makes experiment 06's scoring fully deterministic and judge-free.
+scoring** — which is what makes experiment 01's scoring fully deterministic and judge-free.
 
 **Upstream dependency worth stating plainly:** the perspective filter depends on validity windows
 being correct, so Sherlock's `fix-validity-window-granularity` bug blocks this experiment, not just
@@ -269,7 +269,7 @@ restraint as seniority.
 - **No UI or dashboard.** Analysis happens in notebooks; results tables and plots are the artefact.
   A well-commented analysis notebook with good figures demonstrates more to a technical reader than
   a half-finished dashboard does.
-- **No generic experiment DSL.** Build for experiment 06's needs, then generalise *when the second
+- **No generic experiment DSL.** Build for experiment 01's needs, then generalise *when the second
   experiment forces it*. Abstractions designed before the second use case are guesses, and they
   read as guesses.
 - **No vector store, no RAG layer.** Nothing here needs retrieval; Sherlock's whole argument is that
@@ -282,7 +282,7 @@ restraint as seniority.
 ## Engineering standards
 
 This is public portfolio code, so the bar is higher than "it ran once and produced a number."
-Full conventions go in the repo's `AGENTS.md` — draft at [[AGENTS.draft]]. The headlines:
+Full conventions go in the repo's `AGENTS.md` — draft at [AGENTS.md](AGENTS.md). The headlines:
 
 **Strong types at every boundary.** Typed models in and out of every function — never bare `dict`
 passed between layers. Serialise to JSONB at the storage edge and nowhere else.
@@ -351,10 +351,10 @@ Each step ships something usable rather than a layer waiting on the next.
 | 1 | Schema, ledger, deterministic IDs, one adapter, single-shot scenario | The harness runs and resumes |
 | 2 | Experiment 06 conditions **A and B** (raw text, no Sherlock dependency) | A real design end-to-end, with zero external blockers |
 | 3 | Scoring pass + blind enforcement + leak scorer | Numbers come out, re-scoreable |
-| 4 | Sherlock HTTP seam → conditions **C and D** | The full experiment 06 |
+| 4 | Sherlock HTTP seam → conditions **C and D** | The full experiment 01 |
 | 5 | Pastiche corpus, ingested and hand-verified | The contamination comparison, which is 06's actual headline |
-| 6 | LangGraph prefix-fork scenario → experiment 02 | The abstraction survives a second, differently-shaped experiment |
-| 7 | Multi-agent scenario → experiment 04 | |
+| 6 | LangGraph prefix-fork scenario → experiment 06 | The abstraction survives a second, differently-shaped experiment |
+| 7 | Multi-agent scenario → experiment 05 | |
 
 Step 2 is deliberately chosen to have **no dependency on Sherlock or on the validity-window bug** —
 so the harness can be proven while that's still outstanding.
@@ -384,6 +384,6 @@ so the harness can be proven while that's still outstanding.
 ## Related
 
 - Experiment protocols and evidence base: `article-ideas/`
-- [[01-false-belief-narrative-perspective]] — first experiment this serves
-- [[07-projects/sherlock/README|Sherlock]] — corpus, graph, ground truth
+- the article-facing protocol (kept in the author's notes) — first experiment this serves
+- [Sherlock](https://github.com/alexvarden/crane-ai/tree/main/projects/sherlock) — corpus, graph, ground truth
 - `article-ideas/literature-review.md` §8 — the disguise-methods table these designs draw on

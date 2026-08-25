@@ -4,7 +4,7 @@
 > notes what it actually changes in our design — this is a working standard, not a reading list.
 
 **Created:** 2026-08-25
-**Applies to:** all experiments in `article-ideas/`, [[01-false-belief-methodology]] first
+**Applies to:** all experiments in `article-ideas/`, [experiment 01 methodology](experiments/01-false-belief-methodology.md) first
 **Verification:** all citations confirmed by search on 2026-08-25. Several are 2026 preprints —
 recheck versions before publishing.
 
