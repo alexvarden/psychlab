@@ -1,12 +1,12 @@
 # Experiment 01 — false belief and narrative perspective: methodology
 
 > Full execution spec. The article-facing protocol is
-> [[01-false-belief-narrative-perspective]]; this is how it actually gets run.
+> the article-facing protocol (kept in the author's notes); this is how it actually gets run.
 
 **Created:** 2026-08-25
 **Status:** Draft for review. **Freeze before collecting data** — see *Pre-registration*.
-**Runs on:** [[07-projects/psychlab/notes/architecture|psychlab]]
-**Depends on:** [[07-projects/sherlock/README|Sherlock]] for conditions C/D only
+**Runs on:** [the psychlab harness](../architecture.md)
+**Depends on:** [Sherlock](https://github.com/alexvarden/crane-ai/tree/main/projects/sherlock) for conditions C/D only
 
 ---
 
@@ -63,7 +63,7 @@ Score → `memorisation_score ∈ [0, 1]` per (model × story). Pastiche stories
 construction, and **verifying that they do is the check that the clean corpus is actually clean.**
 
 **Why behavioural rather than logprob-based.** The contamination literature offers stronger
-detectors — Min-K% Prob, Min-K%++, Gap-K%, PaCoST (see [[analysis-standards]] §6) — but they need
+detectors — Min-K% Prob, Min-K%++, Gap-K%, PaCoST (see [analysis standards](../analysis-standards.md) §6) — but they need
 token-level log-probabilities, which are **unavailable or inconsistent for much of the roster
 through OpenRouter**. A logprob-only method would silently drop half the models and confound
 detector availability with model family.
@@ -229,7 +229,7 @@ c, and is correctly identified as useless rather than excellent.
 trial total before computing rates. Chosen over the 1/(2N) rule because it is applied uniformly to
 the whole contingency table rather than only to extreme cells, and because it **converges on true d′
 from below**, giving a conservative lower-bound estimate — the right direction to err for our claim.
-See [[analysis-standards]] §9.
+See [analysis standards](../analysis-standards.md) §9.
 
 **Report d′ and c together, always.** A product needs high d′ *and* usable c.
 
@@ -257,7 +257,7 @@ reason 01 goes first.
 - Claim extraction from prose is the one noisy step. **Hand-audit a ≥10% sample and report
   inter-rater agreement**; do not trust the pipeline silently.
 - **Second-order items need judgment**, so they inherit the judge-reporting requirements from
-  [[analysis-standards]] §7: measure judge **sensitivity and specificity** against a hand-labelled
+  [analysis standards](../analysis-standards.md) §7: measure judge **sensitivity and specificity** against a hand-labelled
   subset, report inter-judge agreement, and apply bias correction rather than treating raw judge
   accuracy as truth. Two human raters, disagreements adjudicated.
 - All scoring runs blind, via `BlindTrial` — condition joined back on afterwards in analysis.
@@ -416,11 +416,11 @@ design after freezing and every trial ID changes, so old and new data cannot poo
 
 ## Related
 
-- **Analysis standards: [[analysis-standards]]** — the statistical best-practice evidence base, with
+- **Analysis standards: [analysis standards](../analysis-standards.md)** — the statistical best-practice evidence base, with
   a standing pre-publication checklist. Binding on this methodology.
-- Article-facing protocol: [[01-false-belief-narrative-perspective]]
-- Harness design: [[07-projects/psychlab/notes/architecture|architecture]]
-- Repo conventions: [[07-projects/psychlab/notes/AGENTS.draft|AGENTS.draft]]
-- Corpus and graph: [[07-projects/sherlock/README|Sherlock]]
+- Article-facing protocol: the article-facing protocol (kept in the author's notes)
+- Harness design: [architecture](../architecture.md)
+- Repo conventions: [AGENTS.md](../AGENTS.md)
+- Corpus and graph: [Sherlock](https://github.com/alexvarden/crane-ai/tree/main/projects/sherlock)
 - Evidence base: `article-ideas/literature-review.md` §3 (theory of mind), §5 (eval awareness)
-- General form of the contamination method: [[02-contamination-stress-test]]
+- General form of the contamination method: a planned follow-up experiment generalising this contamination method
